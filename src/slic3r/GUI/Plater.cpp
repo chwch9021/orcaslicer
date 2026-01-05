@@ -12705,7 +12705,7 @@ void Plater::calib_retraction(const Calib_Params& params)
 
     print_config->set_key_value("enable_wrapping_detection", new ConfigOptionBool(false));
 
-    double layer_height = 0.2;
+    float layer_height = std::min<float>(0.2f, printer_config->option<ConfigOptionFloats>("nozzle_diameter")->get_at(0) * 0.5f);
 
     auto max_lh = printer_config->option<ConfigOptionFloats>("max_layer_height");
     if (max_lh->values[0] < layer_height)
@@ -12713,15 +12713,15 @@ void Plater::calib_retraction(const Calib_Params& params)
 
     printer_config->set_key_value("resonance_avoidance", new ConfigOptionBool{false});
     printer_config->set_key_value("use_firmware_retraction", new ConfigOptionBool(false));
-    obj->config.set_key_value("wall_loops", new ConfigOptionInt(2));
-    obj->config.set_key_value("top_shell_layers", new ConfigOptionInt(0));
-    obj->config.set_key_value("bottom_shell_layers", new ConfigOptionInt(3));
-    obj->config.set_key_value("sparse_infill_density", new ConfigOptionPercent(0));
+    print_config->set_key_value("wall_loops", new ConfigOptionInt(2));
+    print_config->set_key_value("top_shell_layers", new ConfigOptionInt(0));
+    print_config->set_key_value("bottom_shell_layers", new ConfigOptionInt(3));
+    print_config->set_key_value("sparse_infill_density", new ConfigOptionPercent(0));
     print_config->set_key_value("initial_layer_print_height", new ConfigOptionFloat(layer_height));
-    obj->config.set_key_value("layer_height", new ConfigOptionFloat(layer_height));
-    obj->config.set_key_value("alternate_extra_wall", new ConfigOptionBool(false));
-    obj->config.set_key_value("seam_position", new ConfigOptionEnum<SeamPosition>(spAligned));
-    obj->config.set_key_value("wall_sequence", new ConfigOptionEnum<WallSequence>(WallSequence::InnerOuter));
+    print_config->set_key_value("layer_height", new ConfigOptionFloat(layer_height));
+    print_config->set_key_value("alternate_extra_wall", new ConfigOptionBool(false));
+    print_config->set_key_value("seam_position", new ConfigOptionEnum<SeamPosition>(spAligned));
+    print_config->set_key_value("wall_sequence", new ConfigOptionEnum<WallSequence>(WallSequence::InnerOuter));
 
     changed_objects({ 0 });
 
@@ -12810,11 +12810,13 @@ void Plater::calib_input_shaping_freq(const Calib_Params& params)
         filament_config->set_key_value("adaptive_pressure_advance", new ConfigOptionBools{false});
     }
 
+    float layer_height = std::min<float>(0.2f, printer_config->option<ConfigOptionFloats>("nozzle_diameter")->get_at(0) * 0.5f);
+
     printer_config->set_key_value("resonance_avoidance", new ConfigOptionBool{false});
     filament_config->set_key_value("slow_down_layer_time", new ConfigOptionFloats { 0.0 });
     filament_config->set_key_value("slow_down_min_speed", new ConfigOptionFloats { 0.0 });
     filament_config->set_key_value("slow_down_for_layer_cooling", new ConfigOptionBools{false});
-    print_config->set_key_value("layer_height", new ConfigOptionFloat(0.2));
+    print_config->set_key_value("layer_height", new ConfigOptionFloat(layer_height));
     print_config->set_key_value("enable_overhang_speed", new ConfigOptionBool { false });
     print_config->set_key_value("timelapse_type", new ConfigOptionEnum<TimelapseType>(tlTraditional));
     print_config->set_key_value("wall_loops", new ConfigOptionInt(1));
@@ -12871,11 +12873,13 @@ void Plater::calib_input_shaping_damp(const Calib_Params& params)
         filament_config->set_key_value("adaptive_pressure_advance", new ConfigOptionBools{false});
     }
 
+    float layer_height = std::min<float>(0.2f, printer_config->option<ConfigOptionFloats>("nozzle_diameter")->get_at(0) * 0.5f);
+
     printer_config->set_key_value("resonance_avoidance", new ConfigOptionBool{false});
     filament_config->set_key_value("slow_down_layer_time", new ConfigOptionFloats { 0.0 });
     filament_config->set_key_value("slow_down_min_speed", new ConfigOptionFloats { 0.0 });
     filament_config->set_key_value("slow_down_for_layer_cooling", new ConfigOptionBools{false});
-    print_config->set_key_value("layer_height", new ConfigOptionFloat(0.2));
+    print_config->set_key_value("layer_height", new ConfigOptionFloat(layer_height));
     print_config->set_key_value("enable_overhang_speed", new ConfigOptionBool{false});
     print_config->set_key_value("timelapse_type", new ConfigOptionEnum<TimelapseType>(tlTraditional));
     print_config->set_key_value("wall_loops", new ConfigOptionInt(1));
@@ -12933,12 +12937,14 @@ void Plater::Calib_Cornering(const Calib_Params& params)
         filament_config->set_key_value("adaptive_pressure_advance", new ConfigOptionBools{false});
     }
 
+    float layer_height = std::min<float>(0.2f, printer_config->option<ConfigOptionFloats>("nozzle_diameter")->get_at(0) * 0.5f);
+
     printer_config->set_key_value("resonance_avoidance", new ConfigOptionBool{false});
     filament_config->set_key_value("slow_down_layer_time", new ConfigOptionFloats { 0.0 });
     filament_config->set_key_value("slow_down_min_speed", new ConfigOptionFloats { 0.0 });
     filament_config->set_key_value("slow_down_for_layer_cooling", new ConfigOptionBools{false});
     filament_config->set_key_value("filament_max_volumetric_speed", new ConfigOptionFloats{200});
-    print_config->set_key_value("layer_height", new ConfigOptionFloat(0.2));
+    print_config->set_key_value("layer_height", new ConfigOptionFloat(layer_height));
     print_config->set_key_value("enable_overhang_speed", new ConfigOptionBool{false});
     print_config->set_key_value("timelapse_type", new ConfigOptionEnum<TimelapseType>(tlTraditional));
     print_config->set_key_value("wall_loops", new ConfigOptionInt(1));
